@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faisal Afzal Khan — SDET / QA Engineer</title>
+  <meta name="description" content="Faisal Afzal Khan — SDET & QA Engineer specialising in AI/LLM testing, test automation (Playwright, Cypress, Selenium), and payment/POS systems." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-light: #EFF6FF;
+      --blue-mid: #DBEAFE;
+      --purple: #7C3AED;
+      --purple-light: #F5F3FF;
+      --purple-mid: #EDE9FE;
+      --purple-dark: #6D28D9;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; }
+
+    svg.icon { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-logo .f { color: var(--blue); }
+    .nav-logo .dot { color: var(--purple); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+    section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 7.5rem 0 5rem;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 50%, #FDF4FF 100%);
+      border-bottom: 1px solid var(--border);
+      margin-top: -1px;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+    .availability-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.78rem; font-weight: 600;
+      color: #16A34A; background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 100px; padding: 0.3rem 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .availability-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: #16A34A; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700; letter-spacing: -0.035em;
+      line-height: 1.08; margin-bottom: 1.25rem; color: var(--text);
+    }
+    .hero h1 em { font-style: italic; color: var(--blue); }
+    .hero h1 .pur { color: var(--purple); }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 2rem; }
+    .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+    .btn { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.875rem; font-weight: 600; padding: 0.65rem 1.35rem; border-radius: 7px; text-decoration: none; transition: all 0.15s; cursor: pointer; border: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; box-shadow: 0 2px 12px rgba(37,99,235,0.25); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(37,99,235,0.35); }
+    .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden;
+    }
+    .stat-item { background: #fff; padding: 1.25rem 1rem; text-align: center; }
+    .stat-num { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; display: block; line-height: 1; margin-bottom: 0.3rem; }
+    .stat-num.blue { color: var(--blue); }
+    .stat-num.purple { color: var(--purple); }
+    .stat-num.grad {
+      color: var(--blue);
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-lbl { font-size: 0.73rem; color: var(--muted); line-height: 1.3; }
+
+    /* PROFILE CARD */
+    .profile-card {
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; margin-bottom: 2.5rem;
+    }
+    .profile-avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .profile-info { flex: 1; }
+    .profile-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.15rem; }
+    .profile-title {
+      font-size: 0.82rem; font-weight: 600; color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+    .profile-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.79rem; color: var(--muted); }
+    .profile-meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .profile-meta .icon { color: var(--blue); }
+
+    /* SECTION HEADINGS */
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 0.5rem;
+      color: var(--blue);
+      display: inline-block;
+    }
+    h2.section-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.6rem; }
+    .section-desc { color: var(--muted); font-size: 0.95rem; max-width: 540px; line-height: 1.65; margin-bottom: 2.5rem; }
+
+    /* EXPERTISE CARDS */
+    .expertise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .expertise-card {
+      background: #fff;
+      border-radius: 12px; padding: 1.5rem;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      border: 1px solid var(--border);
+    }
+    .expertise-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.08); border-color: #CBD5E1; }
+    .expertise-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; margin-bottom: 0.85rem;
+    }
+    .ic-blue   { background: var(--blue-mid);   color: var(--blue-dark); }
+    .ic-purple { background: var(--purple-mid); color: var(--purple-dark); }
+    .ic-indigo { background: #E0E7FF;           color: #3730A3; }
+    .ic-violet { background: #F3E8FF;           color: #7C3AED; }
+    .expertise-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--text); }
+    .expertise-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 0.8rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag { font-size: 0.7rem; font-weight: 600; padding: 0.22rem 0.6rem; border-radius: 5px; }
+    .tag-blue { background: var(--blue-mid); color: var(--blue-dark); border: 1px solid #BFDBFE; }
+    .tag-purple { background: var(--purple-mid); color: var(--purple-dark); border: 1px solid #C4B5FD; }
+    .tag-indigo { background: #E0E7FF; color: #3730A3; border: 1px solid #C7D2FE; }
+    .tag-gray { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    /* TIMELINE */
+    .timeline { position: relative; }
+    .timeline-item {
+      position: relative; padding-left: 1.75rem; padding-bottom: 2.5rem;
+      border-left: 2px solid var(--border);
+    }
+    .timeline-item.current { border-left-color: var(--blue); }
+    .timeline-item.past1 { border-left-color: var(--purple); }
+    .timeline-item.past2 { border-left-color: #A78BFA; }
+    .timeline-item.past3 { border-left-color: #C4B5FD; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -6px; top: 3px;
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+    .timeline-item.current::before { background: var(--blue); box-shadow: 0 0 0 3px #BFDBFE; }
+    .timeline-item.past1::before { background: var(--purple); box-shadow: 0 0 0 3px #DDD6FE; }
+    .timeline-item.past2::before { background: #A78BFA; box-shadow: 0 0 0 3px #EDE9FE; }
+    .timeline-item.past3::before { background: #C4B5FD; box-shadow: 0 0 0 3px #F5F3FF; }
+
+    .timeline-header { margin-bottom: 0.75rem; }
+    .timeline-date-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      padding: 0.18rem 0.6rem; border-radius: 100px;
+      margin-bottom: 0.4rem;
+    }
+    .badge-blue { background: var(--blue-mid); color: var(--blue-dark); border: 1px solid #BFDBFE; }
+    .badge-purple { background: var(--purple-mid); color: var(--purple-dark); border: 1px solid #C4B5FD; }
+    .badge-violet { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .badge-gray { background: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1; }
+
+    .timeline-role { font-weight: 700; font-size: 1.05rem; color: var(--text); margin-bottom: 0.1rem; }
+    .timeline-company { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .company-blue { color: var(--blue); }
+    .company-purple { color: var(--purple); }
+    .company-violet { color: #7C3AED; }
+    .timeline-bullets { list-style: none; font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+    .timeline-bullets li { padding-left: 1rem; position: relative; margin-bottom: 0.35rem; }
+    .timeline-bullets li::before { content: '→'; position: absolute; left: 0; font-size: 0.7rem; top: 0.15em; }
+    .li-blue::before { color: var(--blue); }
+    .li-purple::before { color: var(--purple); }
+    .li-violet::before { color: #A78BFA; }
+    .li-gray::before { color: #94A3B8; }
+    .tools-line {
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
+      margin-top: 0.85rem;
+    }
+    .tool-pill {
+      font-size: 0.68rem; font-weight: 500; padding: 0.18rem 0.55rem;
+      border-radius: 4px; background: #F8FAFC; border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* METRICS */
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .metric-card {
+      background: #fff;
+      border-radius: 12px; padding: 1.35rem 1.1rem;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+    }
+    .metric-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+    .mc-blue   { border-top-color: var(--blue); }
+    .mc-purple { border-top-color: var(--purple); }
+    .mc-indigo { border-top-color: #4338CA; }
+    .mc-violet { border-top-color: #A78BFA; }
+    .metric-card-num {
+      font-size: 2.1rem; font-weight: 700; letter-spacing: -0.04em;
+      line-height: 1; margin-bottom: 0.4rem;
+    }
+    .num-blue { color: var(--blue); }
+    .num-purple { color: var(--purple); }
+    .num-indigo { color: #4338CA; }
+    .num-violet { color: #7C3AED; }
+    .metric-card-title { font-weight: 600; font-size: 0.8rem; color: var(--text); margin-bottom: 0.2rem; line-height: 1.3; }
+    .metric-card-desc { font-size: 0.73rem; color: var(--muted); line-height: 1.4; }
+
+    /* SKILLS */
+    .skills-section { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .skill-group-title { font-weight: 700; font-size: 0.875rem; margin-bottom: 1rem; color: var(--text); }
+    .skill-bar-item { margin-bottom: 0.75rem; }
+    .skill-bar-label { display: flex; justify-content: space-between; font-size: 0.79rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .skill-bar-label span:last-child { font-size: 0.7rem; font-weight: 600; }
+    .skill-bar-track { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; border-radius: 99px; }
+    .fill-blue { background: linear-gradient(90deg, var(--blue), #60A5FA); }
+    .fill-purple { background: linear-gradient(90deg, var(--purple), #A78BFA); }
+    .fill-grad { background: linear-gradient(90deg, var(--blue), var(--purple)); }
+    .fill-indigo { background: linear-gradient(90deg, #4338CA, var(--purple)); }
+    .skills-right { display: flex; flex-direction: column; gap: 1.25rem; }
+    .stag-group-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 0.45rem; }
+    .stag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* CONTACT */
+    .contact-banner {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border-radius: 16px; padding: 2.5rem;
+      color: #fff; margin-bottom: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .contact-banner h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .contact-banner p { font-size: 0.9rem; opacity: 0.85; }
+    .btn-white { background: #fff; color: var(--blue); font-weight: 700; padding: 0.65rem 1.4rem; border-radius: 7px; text-decoration: none; font-size: 0.875rem; transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .btn-white:hover { background: #F0F9FF; transform: translateY(-1px); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 0.85rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.2rem;
+      text-decoration: none; color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .contact-item:hover { border-color: #BFDBFE; box-shadow: 0 2px 12px rgba(37,99,235,0.08); }
+    .contact-item.static { cursor: default; }
+    .contact-item.static:hover { border-color: var(--border); box-shadow: none; }
+    .contact-icon-wrap {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .ci-blue { background: var(--blue-mid); color: var(--blue-dark); }
+    .ci-purple { background: var(--purple-mid); color: var(--purple-dark); }
+    .ci-indigo { background: #E0E7FF; color: #3730A3; }
+    .contact-label { font-size: 0.7rem; color: var(--muted); font-weight: 500; display: block; margin-bottom: 0.08rem; }
+    .contact-value { font-size: 0.83rem; font-weight: 600; color: var(--text); }
+    .contact-note { font-size: 0.82rem; color: var(--muted); text-align: center; padding-top: 1.25rem; }
+
+    /* EDU */
+    .edu-card {
+      display: flex; align-items: center; gap: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem 1.75rem;
+    }
+    .edu-icon-wrap {
+      width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff;
+    }
+    .edu-degree { font-weight: 700; font-size: 1rem; margin-bottom: 0.1rem; }
+    .edu-uni { font-size: 0.85rem; font-weight: 600; color: var(--blue); margin-bottom: 0.1rem; }
+    .edu-year { font-size: 0.78rem; color: var(--muted); }
+
+    /* ABOUT */
+    .about-text { font-size: 0.975rem; color: var(--text); line-height: 1.8; max-width: 680px; }
+    .about-text p { margin-bottom: 1rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem; text-align: center;
+      font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer span { color: var(--blue); font-weight: 500; }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1.2rem; }
+      .hero-inner { padding: 0 1.2rem; }
+      .hero { padding: 6rem 0 3rem; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-section { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-banner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span class="f">Faisal</span><span class="dot">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="availability-badge">Available for opportunities</div>
+      <h1>QA Engineer & <em>Test Automation</em><br/><span class="pur">Specialist</span></h1>
+      <p class="hero-sub">4+ years in quality engineering — currently testing AI & LLM systems at Abacus.AI. Deep expertise in payment flows, POS platforms, and automation using Playwright, Cypress, and Selenium.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        <a href="Faisal_Afzal_Khan_Resume.pdf" download class="btn btn-ghost">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Résumé
+        </a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num blue">4+</span>
+          <span class="stat-lbl">Years Experience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num purple">LLM</span>
+          <span class="stat-lbl">AI Model Testing</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num grad">40%</span>
+          <span class="stat-lbl">Manual Effort Reduced</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num blue">3</span>
+          <span class="stat-lbl">Automation Frameworks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="container" id="about">
+    <section>
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Bridging Quality & Engineering</h2>
+
+      <div class="profile-card">
+        <div class="profile-avatar">FA</div>
+        <div class="profile-info">
+          <div class="profile-name">Faisal Afzal Khan</div>
+          <div class="profile-title">SDET · AI & LLM Testing · Test Automation Specialist</div>
+          <div class="profile-meta">
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>kfaisalafzal@gmail.com</span>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>+91 7006353943</span>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Srinagar, J&K, India</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>I am an SDET with 4+ years of experience across AI model testing, web automation, payment systems, and POS platforms. My work spans the full quality lifecycle — from exploratory testing and prompt engineering through to building scalable automation frameworks integrated into CI/CD pipelines.</p>
+        <p>Currently at <strong>Abacus.AI</strong>, I work as an SDET focused on AI and LLM system quality — testing ChatLLM, DeepAgent, RolePlay, and other AI features. My work involves designing structured test suites, crafting prompts to probe model behaviour, and validating AI feature releases across the Abacus.AI platform.</p>
+        <p>Previously at <strong>Kayana World Limited</strong>, I owned end-to-end test coverage for order flows, payment transactions, and checkout across web and mobile POS platforms — building Playwright and Cypress frameworks and mentoring junior QA engineers. Before that, at <strong>Ennbi Softwares</strong>, I specialised in POS machine testing and built data-driven automation that cut manual regression effort by 40%.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- EXPERTISE -->
+  <div class="container" id="expertise">
+    <section>
+      <div class="section-label">Core Expertise</div>
+      <h2 class="section-title">What I Do Best</h2>
+      <p class="section-desc">Four interconnected specialisms — AI testing at the frontier, automation at scale, and deep payment domain knowledge.</p>
+      <div class="expertise-grid">
+
+        <div class="expertise-card">
+          <div class="expertise-icon ic-purple">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.142 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.142 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+          </div>
+          <div class="expertise-name">AI & LLM Testing</div>
+          <div class="expertise-desc">Testing large language models and AI features — ChatLLM, DeepAgent, RolePlay — through structured prompt engineering, behavioural validation, and regression coverage.</div>
+          <div class="tag-row">
+            <span class="tag tag-purple">ChatLLM</span>
+            <span class="tag tag-purple">DeepAgent</span>
+            <span class="tag tag-purple">RolePlay</span>
+            <span class="tag tag-purple">Prompt Engineering</span>
+            <span class="tag tag-purple">LLM Regression</span>
+          </div>
+        </div>
+
+        <div class="expertise-card">
+          <div class="expertise-icon ic-blue">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+          </div>
+          <div class="expertise-name">Test Automation</div>
+          <div class="expertise-desc">Building scalable, maintainable frameworks for web and mobile — from smoke suites to full regression coverage integrated into CI/CD pipelines.</div>
+          <div class="tag-row">
+            <span class="tag tag-blue">Playwright</span>
+            <span class="tag tag-blue">Cypress</span>
+            <span class="tag tag-blue">Selenium</span>
+            <span class="tag tag-blue">Appium</span>
+            <span class="tag tag-blue">TestNG</span>
+            <span class="tag tag-blue">Cucumber</span>
+          </div>
+        </div>
+
+        <div class="expertise-card">
+          <div class="expertise-icon ic-indigo">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div class="expertise-name">Payment & POS Domain</div>
+          <div class="expertise-desc">Deep expertise in testing POS systems, payment gateway integrations, transaction flows — cash, card, digital — refunds, and checkout across hardware and software.</div>
+          <div class="tag-row">
+            <span class="tag tag-indigo">POS Systems</span>
+            <span class="tag tag-indigo">Payment Flows</span>
+            <span class="tag tag-indigo">Order Flow</span>
+            <span class="tag tag-indigo">Fintech</span>
+          </div>
+        </div>
+
+        <div class="expertise-card">
+          <div class="expertise-icon ic-violet">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="expertise-name">API Testing</div>
+          <div class="expertise-desc">REST API validation, payment gateway testing, response assertions, error-handling verification, and integration testing across multi-service architectures.</div>
+          <div class="tag-row">
+            <span class="tag tag-purple">Postman</span>
+            <span class="tag tag-purple">REST APIs</span>
+            <span class="tag tag-purple">JSON</span>
+            <span class="tag tag-purple">Integration Testing</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="container" id="experience">
+    <section>
+      <div class="section-label">Career Timeline</div>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-desc">4+ years across AI model testing, payment systems, POS, and hospitality tech — from QA intern to SDET.</p>
+
+      <div class="timeline">
+
+        <!-- ABACUS.AI -->
+        <div class="timeline-item current">
+          <div class="timeline-header">
+            <span class="timeline-date-badge badge-blue">June 2026 – Present</span>
+            <div class="timeline-role">SDET</div>
+            <div class="timeline-company company-blue">Abacus.AI · Remote</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li class="li-blue">Testing AI and LLM systems including ChatLLM, DeepAgent, and RolePlay models — validating model behaviour, output quality, and edge-case handling across feature releases.</li>
+            <li class="li-blue">Designing and executing smoke and regression test suites for AI features, ensuring consistent model performance across deployments.</li>
+            <li class="li-blue">Crafting structured prompts to probe model behaviour, surface regressions, and validate responses against expected AI output standards.</li>
+            <li class="li-blue">Participating in Agile/Scrum ceremonies — sprint planning, standups, and retrospectives — contributing to continuous AI product delivery.</li>
+          </ul>
+          <div class="tools-line">
+            <span class="tool-pill">ChatLLM Testing</span>
+            <span class="tool-pill">DeepAgent</span>
+            <span class="tool-pill">RolePlay</span>
+            <span class="tool-pill">Prompt Engineering</span>
+            <span class="tool-pill">LLM Regression</span>
+            <span class="tool-pill">Smoke Testing</span>
+            <span class="tool-pill">Agile/Scrum</span>
+          </div>
+        </div>
+
+        <!-- KAYANA -->
+        <div class="timeline-item past1">
+          <div class="timeline-header">
+            <span class="timeline-date-badge badge-purple">Feb 2025 – June 2026</span>
+            <div class="timeline-role">Senior QA Engineer</div>
+            <div class="timeline-company company-purple">Kayana World Limited · Srinagar, J&K</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li class="li-purple">Designed and executed end-to-end test cases for order flow, payment flow, and checkout across web and mobile platforms.</li>
+            <li class="li-purple">Built and maintained automation frameworks using Playwright and Cypress for payment transaction scenarios, regression suites, and smoke tests.</li>
+            <li class="li-purple">Performed API testing with Postman to validate payment gateway integrations, transaction responses, and error-handling behaviour.</li>
+            <li class="li-purple">Collaborated with developers in code reviews and integration testing; mentored junior QA engineers on test strategy and automation best practices.</li>
+            <li class="li-purple">Worked in Agile/Scrum sprints, contributing to sprint planning, test estimation, and continuous delivery via GitHub CI/CD.</li>
+          </ul>
+          <div class="tools-line">
+            <span class="tool-pill">Playwright</span>
+            <span class="tool-pill">Cypress</span>
+            <span class="tool-pill">Selenium</span>
+            <span class="tool-pill">Appium</span>
+            <span class="tool-pill">Postman</span>
+            <span class="tool-pill">JIRA</span>
+            <span class="tool-pill">TestNG</span>
+            <span class="tool-pill">LambdaTest</span>
+            <span class="tool-pill">GitHub CI/CD</span>
+          </div>
+        </div>
+
+        <!-- ENNBI QA -->
+        <div class="timeline-item past2">
+          <div class="timeline-header">
+            <span class="timeline-date-badge badge-violet">Sept 2021 – Dec 2024</span>
+            <div class="timeline-role">QA Engineer</div>
+            <div class="timeline-company company-violet">Ennbi Softwares · Srinagar, J&K</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li class="li-violet">Tested POS machine workflows including transaction processing, payment authorisation, refunds, and receipt generation across hardware and software layers.</li>
+            <li class="li-violet">Validated end-to-end transactional flows — cash, card, and digital payments — ensuring accuracy, data integrity, and compliance with business rules.</li>
+            <li class="li-violet">Built data-driven regression scripts using Selenium and Cypress covering critical POS transaction scenarios, reducing manual testing effort by 40%.</li>
+            <li class="li-violet">Wrote and maintained detailed test cases and defect reports in JIRA; performed regression and UI testing on web and mobile applications.</li>
+          </ul>
+          <div class="tools-line">
+            <span class="tool-pill">Selenium</span>
+            <span class="tool-pill">Playwright</span>
+            <span class="tool-pill">Cypress</span>
+            <span class="tool-pill">Postman</span>
+            <span class="tool-pill">JIRA</span>
+            <span class="tool-pill">Excel</span>
+            <span class="tool-pill">Agile/Scrum</span>
+          </div>
+        </div>
+
+        <!-- ENNBI INTERN -->
+        <div class="timeline-item past3">
+          <div class="timeline-header">
+            <span class="timeline-date-badge badge-gray">Mar 2021 – Sept 2021</span>
+            <div class="timeline-role">QA Intern</div>
+            <div class="timeline-company" style="color:#94A3B8;">Ennbi Softwares · Srinagar, J&K</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li class="li-gray">Assisted in manual testing of web applications, executing test cases and logging defects with clear reproduction steps in JIRA.</li>
+            <li class="li-gray">Created test documentation including test cases, bug reports, and status reports; learned SDLC and defect lifecycle fundamentals.</li>
+          </ul>
+          <div class="tools-line">
+            <span class="tool-pill">JIRA</span>
+            <span class="tool-pill">Excel</span>
+            <span class="tool-pill">Selenium (basic)</span>
+            <span class="tool-pill">Agile/Scrum</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="container" id="impact">
+    <section>
+      <div class="section-label">Measurable Impact</div>
+      <h2 class="section-title">Numbers That Matter</h2>
+      <p class="section-desc">Selected outcomes from production QA work — each tied to a real, defensible result.</p>
+      <div class="metrics-grid">
+        <div class="metric-card mc-blue">
+          <div class="metric-card-num num-blue">30%</div>
+          <div class="metric-card-title">Production Failures Reduced</div>
+          <div class="metric-card-desc">Payment & ordering reliability at Kayana</div>
+        </div>
+        <div class="metric-card mc-purple">
+          <div class="metric-card-num num-purple">60%</div>
+          <div class="metric-card-title">QA Cycle Time Cut</div>
+          <div class="metric-card-desc">Via Playwright automation at Kayana</div>
+        </div>
+        <div class="metric-card mc-indigo">
+          <div class="metric-card-num num-indigo">40%</div>
+          <div class="metric-card-title">Manual Effort Reduced</div>
+          <div class="metric-card-desc">Cypress & Selenium automation at Ennbi</div>
+        </div>
+        <div class="metric-card mc-violet">
+          <div class="metric-card-num num-violet">5+</div>
+          <div class="metric-card-title">Platforms Tested</div>
+          <div class="metric-card-desc">Kiosk · EPOS · MPOS · Web · Mobile</div>
+        </div>
+        <div class="metric-card mc-blue">
+          <div class="metric-card-num num-blue">35%</div>
+          <div class="metric-card-title">Issue Resolution Faster</div>
+          <div class="metric-card-desc">Cross-team workflows at Kayana</div>
+        </div>
+        <div class="metric-card mc-purple">
+          <div class="metric-card-num num-purple">4+</div>
+          <div class="metric-card-title">Years of QA Experience</div>
+          <div class="metric-card-desc">Manual · Automation · API · AI/LLM</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="container" id="skills">
+    <section>
+      <div class="section-label">Skills & Tools</div>
+      <h2 class="section-title">Technical Proficiency</h2>
+      <p class="section-desc">A balanced mix of AI testing, automation, API, and domain expertise.</p>
+      <div class="skills-section">
+
+        <div>
+          <div class="skill-group-title">Core Skills</div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Playwright</span><span style="color:var(--blue);">Expert</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" style="width:92%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Cypress</span><span style="color:var(--blue);">Expert</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" style="width:90%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Selenium</span><span style="color:var(--blue);">Expert</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-grad" style="width:88%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Postman — API Testing</span><span style="color:var(--blue);">Expert</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-grad" style="width:90%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>LLM / AI Testing</span><span style="color:var(--purple);">Proficient</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-purple" style="width:82%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Prompt Engineering</span><span style="color:var(--purple);">Proficient</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-purple" style="width:78%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>JavaScript</span><span style="color:var(--muted);">Proficient</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-indigo" style="width:78%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Java (Selenium)</span><span style="color:var(--muted);">Proficient</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-indigo" style="width:74%"></div></div>
+          </div>
+        </div>
+
+        <div class="skills-right">
+          <div>
+            <div class="stag-group-label">AI & LLM Testing</div>
+            <div class="stag-row">
+              <span class="tag tag-purple">ChatLLM</span>
+              <span class="tag tag-purple">DeepAgent</span>
+              <span class="tag tag-purple">RolePlay</span>
+              <span class="tag tag-purple">Prompt Engineering</span>
+              <span class="tag tag-purple">LLM Regression</span>
+            </div>
+          </div>
+          <div>
+            <div class="stag-group-label">Automation Frameworks</div>
+            <div class="stag-row">
+              <span class="tag tag-blue">Playwright</span>
+              <span class="tag tag-blue">Cypress</span>
+              <span class="tag tag-blue">Selenium</span>
+              <span class="tag tag-blue">Appium</span>
+              <span class="tag tag-blue">TestNG</span>
+              <span class="tag tag-blue">Cucumber</span>
+            </div>
+          </div>
+          <div>
+            <div class="stag-group-label">Testing & API</div>
+            <div class="stag-row">
+              <span class="tag tag-indigo">Postman</span>
+              <span class="tag tag-indigo">REST APIs</span>
+              <span class="tag tag-indigo">LambdaTest</span>
+              <span class="tag tag-indigo">CI/CD</span>
+            </div>
+          </div>
+          <div>
+            <div class="stag-group-label">Tools & Process</div>
+            <div class="stag-row">
+              <span class="tag tag-gray">JIRA</span>
+              <span class="tag tag-gray">TestRail</span>
+              <span class="tag tag-gray">GitHub</span>
+              <span class="tag tag-gray">GitLab</span>
+              <span class="tag tag-gray">Git</span>
+              <span class="tag tag-gray">Agile/Scrum</span>
+            </div>
+          </div>
+          <div>
+            <div class="stag-group-label">Domains</div>
+            <div class="stag-row">
+              <span class="tag tag-gray">POS Systems</span>
+              <span class="tag tag-gray">Payment Transactions</span>
+              <span class="tag tag-gray">Order Flow</span>
+              <span class="tag tag-gray">AI / LLM</span>
+              <span class="tag tag-gray">Fintech</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="container">
+    <section>
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Academic Background</h2>
+      <div class="edu-card">
+        <div class="edu-icon-wrap">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>
+        </div>
+        <div>
+          <div class="edu-degree">Bachelor of Engineering</div>
+          <div class="edu-uni">University of Kashmir</div>
+          <div class="edu-year">Aug 2015 – Mar 2020 · Srinagar, J&K</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="container" id="contact">
+    <section>
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-desc">Open to SDET, QA Engineer, and Test Automation roles. Based in Srinagar — available for remote and hybrid opportunities.</p>
+
+      <div class="contact-banner">
+        <div>
+          <h3>Open to new opportunities</h3>
+          <p>Ready for remote, hybrid, or on-site SDET and QA roles worldwide.</p>
+        </div>
+        <a href="mailto:kfaisalafzal@gmail.com" class="btn-white">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          Email Me
+        </a>
+      </div>
+
+      <div class="contact-grid">
+        <a href="mailto:kfaisalafzal@gmail.com" class="contact-item">
+          <div class="contact-icon-wrap ci-blue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">kfaisalafzal@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+917006353943" class="contact-item">
+          <div class="contact-icon-wrap ci-purple"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div>
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+91 7006353943</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/faisal-afzal-khan" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <div class="contact-icon-wrap ci-indigo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/faisal-afzal-khan</span>
+          </div>
+        </a>
+        <a href="https://github.com/faisalkayana" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <div class="contact-icon-wrap ci-blue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/faisalkayana</span>
+          </div>
+        </a>
+        <div class="contact-item static">
+          <div class="contact-icon-wrap ci-purple"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Srinagar, Jammu & Kashmir, India</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-note">Open to remote, hybrid, and on-site roles — available now</div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 <span>Faisal Afzal Khan</span> · SDET & QA Engineer · Srinagar, India</p>
+  </footer>
+
+</body>
+</html>
